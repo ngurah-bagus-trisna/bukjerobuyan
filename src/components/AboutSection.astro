@@ -1,0 +1,87 @@
+---
+import { SITE, type Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+---
+
+<section id="tentang" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+  <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold tracking-wider text-amber uppercase">
+        {t.about.eyebrow}
+      </p>
+      <h2 class="font-display mt-1 text-2xl font-bold text-espresso sm:text-3xl">
+        {t.about.title}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-muted">
+        {t.about.description}
+      </p>
+
+      <div class="mt-6">
+        <p class="text-xs font-bold tracking-wide text-pine-dark uppercase">
+          {t.about.areasLabel}
+        </p>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          {
+            SITE.serviceAreas.map((area) => (
+              <span class="rounded-full border border-pine/25 bg-pine-soft px-3 py-1 text-xs font-semibold text-pine-dark">
+                {area}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-4 lg:col-span-6">
+      <figure class="overflow-hidden rounded-3xl border border-border bg-white p-2 shadow-sm">
+        <img
+          src={SITE.aboutImage}
+          alt={lang === 'id' ? 'Suasana tampak samping Warung Buk Jero di Jalan Wisata Alam Danau Buyan' : 'Side view of Warung Buk Jero along Jalan Wisata Alam Danau Buyan'}
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/2] w-full rounded-2xl object-cover"
+        />
+      </figure>
+
+      <div class="rounded-3xl border border-slate/20 bg-slate p-6 text-cream shadow-md">
+        <div class="flex items-start gap-4">
+          <img
+            src={SITE.logoMark}
+            alt={SITE.shortName}
+            width="52"
+            height="52"
+            class="h-13 w-13 shrink-0 rounded-2xl border border-cream/30 bg-cream object-cover"
+          />
+          <div>
+            <h3 class="font-display text-lg font-bold text-white sm:text-xl">
+              {t.about.walkInTitle}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-cream/85">
+              {t.about.walkInText}
+            </p>
+          </div>
+        </div>
+
+        <dl class="mt-5 grid grid-cols-1 gap-3 border-t border-cream/15 pt-4 sm:grid-cols-3">
+          {
+            t.about.highlights.map((item) => (
+              <div class="rounded-xl bg-white/10 p-3">
+                <dt class="text-[11px] font-medium text-cream/75">{item.label}</dt>
+                <dd class="mt-0.5 text-sm font-bold text-white">{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

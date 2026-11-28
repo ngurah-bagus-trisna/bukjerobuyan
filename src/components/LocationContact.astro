@@ -1,0 +1,163 @@
+---
+import { SITE, buildGeneralWhatsAppUrl, type Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+const waUrl = buildGeneralWhatsAppUrl(lang);
+---
+
+<section id="lokasi" class="border-t border-border/80 bg-white py-12 sm:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold tracking-wider text-amber uppercase">
+        {t.location.eyebrow}
+      </p>
+      <h2 class="font-display mt-1 text-2xl font-bold text-espresso sm:text-3xl">
+        {t.location.title}
+      </h2>
+      <p class="mt-2 text-sm text-muted sm:text-base">
+        {t.location.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-12">
+      <div class="flex flex-col justify-between rounded-3xl border border-border bg-cream p-6 lg:col-span-5">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 overflow-hidden rounded-2xl border border-border bg-white p-2">
+            <img
+              src={SITE.signboardImage}
+              alt={lang === 'id' ? 'Pelang papan nama Warung Buk Jero di tepi jalan' : 'Warung Buk Jero roadside signboard'}
+              width="1000"
+              height="667"
+              loading="lazy"
+              decoding="async"
+              class="h-16 w-24 shrink-0 rounded-xl object-cover"
+            />
+            <div class="min-w-0">
+              <span
+                id="wita-status-badge"
+                data-open-label={t.location.openNow}
+                data-closed-label={t.location.closedNow}
+                data-open-hour={SITE.openHourWita}
+                data-close-hour={SITE.closeHourWita}
+                class="inline-flex items-center gap-1.5 rounded-full bg-pine-soft px-2.5 py-0.5 text-[11px] font-bold text-pine-dark"
+              >
+                <span class="h-2 w-2 rounded-full bg-pine" aria-hidden="true"></span>
+                <span>{t.location.openNow}</span>
+              </span>
+              <p class="mt-1 truncate text-xs font-semibold text-espresso">
+                {lang === 'id' ? 'Patokan Pelang Warung Bu Jero' : 'Look for Warung Bu Jero Signboard'}
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold tracking-wide text-muted uppercase">
+              {t.location.addressLabel}
+            </p>
+            <p class="mt-1 text-sm font-medium leading-relaxed text-ink sm:text-base">
+              {SITE.address}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold tracking-wide text-muted uppercase">
+              {t.location.hoursLabel}
+            </p>
+            <p class="mt-1 text-sm font-semibold text-espresso sm:text-base">
+              {SITE.hoursDisplay[lang]}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold tracking-wide text-muted uppercase">
+              {t.location.phoneLabel}
+            </p>
+            <a
+              href={`tel:+${SITE.phoneE164}`}
+              class="mt-1 inline-block text-base font-bold text-pine-dark underline decoration-amber/70 underline-offset-4 hover:text-amber"
+            >
+              {SITE.phoneDisplay}
+            </a>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold tracking-wide text-muted uppercase">
+              {t.location.visitLabel}
+            </p>
+            <p class="mt-1 text-sm text-muted">
+              {t.location.visitText}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 border-t border-border pt-4">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-amber-hover"
+          >
+            <span>{t.location.chatWaCta}</span>
+          </a>
+          <a
+            href={SITE.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate/30 bg-white px-4 py-2.5 text-sm font-semibold text-slate transition hover:border-slate hover:bg-slate-soft/60"
+          >
+            <span>{t.location.openMapsCta}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-3xl border border-border bg-cream-dark lg:col-span-7">
+        <iframe
+          title={t.location.mapTitle}
+          src={SITE.googleMapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="h-80 w-full border-0 sm:h-96 lg:h-full lg:min-h-[440px]"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const statusBadge = document.getElementById('wita-status-badge');
+  if (statusBadge) {
+    const openHour = Number(statusBadge.getAttribute('data-open-hour') ?? '6');
+    const closeHour = Number(statusBadge.getAttribute('data-close-hour') ?? '22');
+    const openLabel = statusBadge.getAttribute('data-open-label') ?? 'Open';
+    const closedLabel = statusBadge.getAttribute('data-closed-label') ?? 'Closed';
+
+    const now = new Date();
+    const witaString = now.toLocaleString('en-US', {
+      timeZone: 'Asia/Makassar',
+      hour12: false,
+      hour: '2-digit',
+    });
+    const witaHour = Number.parseInt(witaString, 10);
+
+    if (!Number.isNaN(witaHour)) {
+      const isOpen = witaHour >= openHour && witaHour < closeHour;
+      const dot = statusBadge.querySelector('span:first-child');
+      const text = statusBadge.querySelector('span:last-child');
+      if (text) text.textContent = isOpen ? openLabel : closedLabel;
+      if (dot) {
+        dot.classList.toggle('bg-pine', isOpen);
+        dot.classList.toggle('bg-amber', !isOpen);
+      }
+      statusBadge.classList.toggle('bg-pine-soft', isOpen);
+      statusBadge.classList.toggle('text-pine-dark', isOpen);
+      statusBadge.classList.toggle('bg-amber-soft', !isOpen);
+      statusBadge.classList.toggle('text-amber-hover', !isOpen);
+    }
+  }
+</script>

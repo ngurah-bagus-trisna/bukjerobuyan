@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" fill="#E8F0EC"/>
+  <circle cx="240" cy="162" r="92" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="180" y="120" width="120" height="90" rx="24" stroke="#1E4D3B" stroke-width="6" fill="#FAF8F5"/><path d="M205 120V210M240 120V210M275 120V210M180 165H300" stroke="#1E4D3B" stroke-opacity="0.45" stroke-width="3"/><circle cx="240" cy="165" r="14" fill="#D97706"/>
+  <text x="240" y="290" text-anchor="middle" fill="#1C2621" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Bubu / Jaring / Tempat Ikan</text>
+  <text x="240" y="316" text-anchor="middle" fill="#1E4D3B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Tampung Tangkapan · Slot Foto Asli</text>
+</svg>

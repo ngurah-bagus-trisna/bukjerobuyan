@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Palette sampled directly from asset-warung buk jero/logo.png */
+@theme {
+  --color-pine: #56754E;
+  --color-pine-dark: #3E5738;
+  --color-pine-soft: #E8EFE5;
+  --color-slate: #43555D;
+  --color-slate-soft: #E6ECEB;
+  --color-cream: #F5F2EC;
+  --color-cream-dark: #EAE4DA;
+  --color-amber: #954B29;
+  --color-amber-hover: #793B1E;
+  --color-amber-soft: #F6E6DD;
+  --color-sand: #FDD3A8;
+  --color-ink: #472E17;
+  --color-espresso: #322010;
+  --color-muted: #625344;
+  --color-border: #DDD4C5;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}

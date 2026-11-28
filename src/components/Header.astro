@@ -1,0 +1,124 @@
+---
+import { SITE, buildGeneralWhatsAppUrl, type Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+const basePrefix = lang === 'id' ? '' : '/en';
+const waUrl = buildGeneralWhatsAppUrl(lang);
+---
+
+<header class="sticky top-0 z-40 border-b border-border/90 bg-cream/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <a href={`${basePrefix}/#beranda`} class="flex items-center gap-2.5 min-w-0">
+      <img
+        src={SITE.logoMark}
+        alt={SITE.name}
+        width="44"
+        height="44"
+        class="h-10 w-10 shrink-0 rounded-xl border border-border object-cover shadow-2xs sm:h-11 sm:w-11"
+      />
+      <div class="min-w-0">
+        <p class="font-display truncate text-base font-bold leading-tight text-espresso sm:text-lg">
+          {SITE.shortName}
+        </p>
+        <p class="truncate text-[11px] font-semibold tracking-wide text-pine uppercase">
+          Danau Buyan · Pancasari
+        </p>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-6 text-sm font-medium text-ink lg:flex" aria-label="Main navigation">
+      <a href={`${basePrefix}/#beranda`} class="transition hover:text-pine">{t.nav.home}</a>
+      <a href={`${basePrefix}/#katalog`} class="transition hover:text-pine">{t.nav.catalog}</a>
+      <a href={`${basePrefix}/#tentang`} class="transition hover:text-pine">{t.nav.about}</a>
+      <a href={`${basePrefix}/#lokasi`} class="transition hover:text-pine">{t.nav.location}</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <!-- Bilingual Toggle -->
+      <div
+        class="inline-flex items-center rounded-lg border border-border bg-white p-0.5 text-xs font-semibold shadow-2xs"
+        role="group"
+        aria-label={t.nav.switchLangLabel}
+      >
+        <a
+          href="/"
+          class:list={[
+            'rounded-md px-2.5 py-1.5 transition',
+            lang === 'id' ? 'bg-pine text-white' : 'text-muted hover:text-ink',
+          ]}
+          aria-current={lang === 'id' ? 'page' : undefined}
+        >
+          ID
+        </a>
+        <a
+          href="/en/"
+          class:list={[
+            'rounded-md px-2.5 py-1.5 transition',
+            lang === 'en' ? 'bg-pine text-white' : 'text-muted hover:text-ink',
+          ]}
+          aria-current={lang === 'en' ? 'page' : undefined}
+        >
+          EN
+        </a>
+      </div>
+
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center gap-1.5 rounded-xl bg-amber px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-hover sm:inline-flex sm:text-sm"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.54 15.2L2 22l4.94-1.4A10 10 0 1 0 12 2Zm5.44 14.12c-.23.64-1.32 1.23-1.83 1.3-.47.06-1.06.09-1.71-.11-.4-.13-.91-.3-1.57-.58-2.76-1.19-4.56-3.98-4.7-4.17-.14-.19-1.12-1.49-1.12-2.84 0-1.35.71-2.01.96-2.29.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.3.36-.42.49-.14.14-.28.29-.12.57.16.28.72 1.19 1.54 1.93 1.06.95 1.95 1.24 2.23 1.38.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.62-.14.25.09 1.62.76 1.9.9.28.14.46.21.53.33.07.12.07.68-.16 1.32Z" />
+        </svg>
+        <span>{t.nav.whatsappCta}</span>
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-ink lg:hidden"
+        aria-label={t.nav.menuLabel}
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-border bg-cream px-4 py-3 lg:hidden">
+    <nav class="flex flex-col gap-2 text-sm font-medium" aria-label="Mobile navigation">
+      <a href={`${basePrefix}/#beranda`} class="rounded-lg px-3 py-2 hover:bg-pine-soft">{t.nav.home}</a>
+      <a href={`${basePrefix}/#katalog`} class="rounded-lg px-3 py-2 hover:bg-pine-soft">{t.nav.catalog}</a>
+      <a href={`${basePrefix}/#tentang`} class="rounded-lg px-3 py-2 hover:bg-pine-soft">{t.nav.about}</a>
+      <a href={`${basePrefix}/#lokasi`} class="rounded-lg px-3 py-2 hover:bg-pine-soft">{t.nav.location}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

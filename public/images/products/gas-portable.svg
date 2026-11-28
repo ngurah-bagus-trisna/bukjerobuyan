@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" fill="#F6E6DD"/>
+  <circle cx="240" cy="162" r="92" fill="#F5F2EC" fill-opacity="0.88"/>
+  <rect x="206" y="116" width="68" height="106" rx="12" fill="#954B29"/><rect x="226" y="96" width="28" height="22" rx="4" fill="#43555D"/><rect x="216" y="142" width="48" height="40" rx="6" fill="#F5F2EC"/>
+  <text x="240" y="290" text-anchor="middle" fill="#472E17" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Gas Portable Camping</text>
+  <text x="240" y="316" text-anchor="middle" fill="#954B29" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Kompor Outdoor · Ilustrasi Sementara</text>
+</svg>

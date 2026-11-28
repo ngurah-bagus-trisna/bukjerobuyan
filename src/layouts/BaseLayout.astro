@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import { SITE, type Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = I18N[lang];
+const pageTitle = title ?? t.seo.title;
+const pageDescription = description ?? t.seo.description;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://bukjerobuyan.my.id';
+const canonicalPath = lang === 'id' ? '/' : '/en/';
+const canonicalUrl = `${siteBase}${canonicalPath}`;
+const idUrl = `${siteBase}/`;
+const enUrl = `${siteBase}/en/`;
+const ogImage = `${siteBase}/images/og-cover.jpg`;
+const googleMapsPlaceUrl = 'https://www.google.com/maps/search/?api=1&query=Warung+Buk+Jero,+Danau+Buyan&query_place_id=ChIJAVLkpiKP0S0RSTgGFEQQhqE';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: SITE.name,
+  description: pageDescription,
+  url: canonicalUrl,
+  telephone: '+62-851-5610-5709',
+  priceRange: '$',
+  hasMap: googleMapsPlaceUrl,
+  sameAs: [googleMapsPlaceUrl],
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -8.2428405,
+    longitude: 115.147055,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jalan Wisata Alam Danau Buyan, Pancasari',
+    addressLocality: 'Kecamatan Sukasada',
+    addressRegion: 'Kabupaten Buleleng, Bali',
+    postalCode: '81161',
+    addressCountry: 'ID',
+  },
+  areaServed: SITE.serviceAreas.map((area) => ({
+    '@type': 'Place',
+    name: area,
+  })),
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '06:00',
+      closes: '22:00',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#56754E" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={idUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.name} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="geo.region" content="ID-BA" />
+    <meta name="geo.placename" content="Pancasari, Sukasada, Buleleng, Bali" />
+    <meta name="geo.position" content="-8.2428405;115.147055" />
+    <meta name="ICBM" content="-8.2428405, 115.147055" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-cream text-ink antialiased selection:bg-amber/20 selection:text-pine-dark pb-20 md:pb-0">
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,114 @@
+---
+import { SITE, buildGeneralWhatsAppUrl, type Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+const waUrl = buildGeneralWhatsAppUrl(lang);
+const currentYear = new Date().getFullYear();
+const copyright = t.footer.copyright.replace('{year}', String(currentYear));
+const categoryTabs = t.catalog.tabs.filter((tab) => tab.id !== 'all');
+---
+
+<footer class="border-t border-espresso bg-espresso text-cream">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-12">
+      <div class="flex flex-col items-start gap-4 sm:flex-row md:col-span-5">
+        <img
+          src={SITE.logoFull}
+          alt={SITE.name}
+          width="112"
+          height="112"
+          loading="lazy"
+          class="h-24 w-24 shrink-0 rounded-2xl border border-cream/20 bg-cream p-1 object-contain"
+        />
+        <div>
+          <p class="font-display text-xl font-bold text-white">{SITE.name}</p>
+          <p class="mt-2 text-sm leading-relaxed text-cream/80">
+            {t.footer.summary}
+          </p>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="text-xs font-bold tracking-wider text-sand uppercase">
+          {t.footer.categoriesTitle}
+        </p>
+        <ul class="mt-3 space-y-2 text-sm text-cream/85">
+          {
+            categoryTabs.map((tab) => (
+              <li>
+                <a
+                  href="#katalog"
+                  data-filter-jump={tab.id}
+                  class="transition hover:text-white hover:underline"
+                >
+                  {tab.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="text-xs font-bold tracking-wider text-sand uppercase">
+          {t.footer.contactTitle}
+        </p>
+        <ul class="mt-3 space-y-2 text-sm text-cream/85">
+          <li>{SITE.hoursDisplay[lang]}</li>
+          <li>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline">
+              WhatsApp: {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
+              {SITE.address}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-sand/30 bg-white/5 p-4 text-xs leading-relaxed text-cream/85">
+      <span class="mr-2 inline-block rounded bg-amber px-1.5 py-0.5 font-extrabold text-white">
+        21+
+      </span>
+      <strong class="text-white">{t.footer.complianceTitle}:</strong> {t.footer.complianceText}
+    </div>
+
+    <div class="mt-6 border-t border-white/10 pt-5 text-xs text-cream/70">
+      {copyright}
+      <p class="mt-1">
+        Foto produk camping:
+        <a href="/images/CREDITS.md" class="underline hover:text-white">kredit & lisensi</a>
+        (Wikimedia Commons — CC0 &amp; CC BY-SA 4.0).
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Sticky Quick-Action Bar -->
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border bg-cream/95 p-2.5 backdrop-blur-md md:hidden">
+  <a
+    href={waUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-amber px-3 py-2 text-sm font-bold text-white shadow-xs"
+  >
+    <span>{t.footer.stickyWa}</span>
+  </a>
+  <a
+    href={SITE.googleMapsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate/30 bg-white px-3 py-2 text-sm font-bold text-slate"
+  >
+    <span>{t.footer.stickyMaps}</span>
+  </a>
+</div>

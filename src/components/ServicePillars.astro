@@ -1,0 +1,80 @@
+---
+import type { Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+  <div class="max-w-2xl">
+    <p class="text-xs font-bold tracking-wider text-amber uppercase">
+      {t.pillars.eyebrow}
+    </p>
+    <h2 class="font-display mt-1 text-2xl font-bold text-espresso sm:text-3xl">
+      {t.pillars.title}
+    </h2>
+    <p class="mt-2 text-sm text-muted sm:text-base">
+      {t.pillars.subtitle}
+    </p>
+  </div>
+
+  <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      t.pillars.items.map((pillar) => (
+        <button
+          type="button"
+          data-filter-jump={pillar.categoryId}
+          class="group flex flex-col items-start rounded-2xl border border-border bg-white p-5 text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-pine/40 hover:shadow-md"
+        >
+          <div class="flex w-full items-center justify-between gap-2">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pine-soft text-pine transition group-hover:bg-pine group-hover:text-cream">
+              {pillar.categoryId === 'mancing' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 4v10a4 4 0 0 1-8 0" stroke-linecap="round" />
+                  <path d="M18 4l-3 2" stroke-linecap="round" />
+                  <path d="M4 16c2.5-2 5.5-2 8 0" stroke-linecap="round" />
+                </svg>
+              )}
+              {pillar.categoryId === 'camping' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3l8 16H4L12 3Z" stroke-linejoin="round" />
+                  <path d="M12 12v7" stroke-linecap="round" />
+                </svg>
+              )}
+              {pillar.categoryId === 'kelontong' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 7h12l1 13H5L6 7Z" stroke-linejoin="round" />
+                  <path d="M9 7a3 3 0 0 1 6 0" />
+                </svg>
+              )}
+              {pillar.categoryId === 'minuman' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M8 3h8l-1 17H9L8 3Z" stroke-linejoin="round" />
+                  <path d="M10 8h4" stroke-linecap="round" />
+                </svg>
+              )}
+            </span>
+
+            {pillar.badge && (
+              <span class="rounded-full bg-amber-soft px-2.5 py-0.5 text-xs font-bold text-amber-hover">
+                {pillar.badge}
+              </span>
+            )}
+          </div>
+
+          <h3 class="font-display mt-4 text-lg font-bold text-espresso">
+            {pillar.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            {pillar.description}
+          </p>
+        </button>
+      ))
+    }
+  </div>
+</section>

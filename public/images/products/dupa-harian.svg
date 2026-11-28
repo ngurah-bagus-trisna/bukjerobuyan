@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" fill="#F1ECE3"/>
+  <circle cx="240" cy="162" r="92" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="216" y="176" width="48" height="40" rx="8" fill="#1E4D3B"/><path d="M230 176L222 108M240 176V102M250 176L258 108" stroke="#D97706" stroke-width="5" stroke-linecap="round"/><circle cx="222" cy="104" r="4" fill="#EF4444"/><circle cx="240" cy="98" r="4" fill="#EF4444"/><circle cx="258" cy="104" r="4" fill="#EF4444"/>
+  <text x="240" y="290" text-anchor="middle" fill="#1C2621" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Dupa & Kebutuhan Harian</text>
+  <text x="240" y="316" text-anchor="middle" fill="#1E4D3B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Sembahyang & Rumah · Slot Foto Asli</text>
+</svg>

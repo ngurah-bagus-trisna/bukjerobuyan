@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "warung-buk-jero-buyan",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "bukjerobuyan.my.id", "custom_domain": true },
+    { "pattern": "www.bukjerobuyan.my.id", "custom_domain": true },
+    { "pattern": "shop.bukjerobuyan.my.id", "custom_domain": true }
+  ]
+}

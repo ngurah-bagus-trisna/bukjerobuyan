@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" fill="#EAE4DA"/>
+  <circle cx="240" cy="162" r="92" fill="#F5F2EC" fill-opacity="0.88"/>
+  <rect x="175" y="176" width="130" height="26" rx="12" transform="rotate(-10 175 176)" fill="#472E17"/><rect x="178" y="152" width="130" height="26" rx="12" transform="rotate(8 178 152)" fill="#625344"/><path d="M240 100C260 126 266 150 240 162C214 150 220 126 240 100Z" fill="#954B29"/>
+  <text x="240" y="290" text-anchor="middle" fill="#472E17" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Kayu Bakar & Arang</text>
+  <text x="240" y="316" text-anchor="middle" fill="#954B29" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Api Unggun Malam · Ilustrasi Sementara</text>
+</svg>
