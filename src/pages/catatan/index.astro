@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import CatatanIndex from '../../components/CatatanIndex.astro';
+
+const posts = (await getCollection('catatan', (entry) => entry.id.startsWith('id/'))).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<CatatanIndex lang="id" posts={posts} />

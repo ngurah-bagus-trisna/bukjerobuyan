@@ -10,6 +10,7 @@ export interface TranslationContent {
     catalog: string;
     about: string;
     location: string;
+    notes: string;
     whatsappCta: string;
     menuLabel: string;
     switchLangLabel: string;
@@ -79,6 +80,20 @@ export interface TranslationContent {
     chatWaCta: string;
     mapTitle: string;
   };
+  catatan: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    categoryLabel: string;
+    readMore: string;
+    backToList: string;
+    productLinksLabel: string;
+    relatedProductsTitle: string;
+    emptyTitle: string;
+    emptyText: string;
+    articleCount: string;
+    publishedLabel: string;
+  };
   footer: {
     summary: string;
     categoriesTitle: string;
@@ -104,6 +119,7 @@ export const I18N: Record<Lang, TranslationContent> = {
       catalog: 'Katalog Produk',
       about: 'Tentang Warung',
       location: 'Lokasi & Jam Buka',
+      notes: 'Catatan',
       whatsappCta: 'Chat WhatsApp',
       menuLabel: 'Buka menu navigasi',
       switchLangLabel: 'Ganti bahasa ke English',
@@ -207,6 +223,22 @@ export const I18N: Record<Lang, TranslationContent> = {
       chatWaCta: 'Chat WhatsApp (0851-5610-5709)',
       mapTitle: 'Peta lokasi Warung Buk Jero di Jalan Wisata Alam Danau Buyan, Pancasari',
     },
+    catatan: {
+      eyebrow: 'Catatan Buk Jero',
+      title: 'Catatan & Cerita Seputar Produk Warung Buk Jero',
+      subtitle:
+        'Informasi, tips, dan cerita singkat seputar produk yang tersedia di warung kami — dari umpan timus khas Pancasari hingga kebutuhan camping di tepi Danau Buyan.',
+      categoryLabel: 'Catatan Buk Jero',
+      readMore: 'Baca selengkapnya',
+      backToList: 'Kembali ke semua catatan',
+      productLinksLabel: 'Produk terkait',
+      relatedProductsTitle: 'Produk Tersedia di Warung',
+      emptyTitle: 'Belum ada catatan',
+      emptyText:
+        'Catatan dan cerita terbaru akan segera hadir. Silakan kembali lagi nanti.',
+      articleCount: '{count} catatan',
+      publishedLabel: 'Diterbitkan',
+    },
     footer: {
       summary:
         'Toko kelontong, perlengkapan pancing, kebutuhan camping, serta minuman di Jalan Wisata Alam Danau Buyan, Desa Pancasari, Buleleng, Bali.',
@@ -232,6 +264,7 @@ export const I18N: Record<Lang, TranslationContent> = {
       catalog: 'Catalog',
       about: 'About Us',
       location: 'Location & Hours',
+      notes: 'Notes',
       whatsappCta: 'WhatsApp Us',
       menuLabel: 'Open navigation menu',
       switchLangLabel: 'Switch language to Bahasa Indonesia',
@@ -334,6 +367,21 @@ export const I18N: Record<Lang, TranslationContent> = {
       openMapsCta: 'Open Google Maps Directions',
       chatWaCta: 'Chat on WhatsApp (0851-5610-5709)',
       mapTitle: 'Map location of Warung Buk Jero on Jalan Wisata Alam Danau Buyan, Pancasari',
+    },
+    catatan: {
+      eyebrow: "Catatan Buk Jero",
+      title: "Notes & Stories Behind Warung Buk Jero's Products",
+      subtitle:
+        'Guides, tips, and short stories about the products we stock — from our signature Pancasari timus bait to camping essentials on the shore of Lake Buyan.',
+      categoryLabel: "Catatan Buk Jero",
+      readMore: 'Read more',
+      backToList: 'Back to all notes',
+      productLinksLabel: 'Related products',
+      relatedProductsTitle: 'Available at the Warung',
+      emptyTitle: 'No notes yet',
+      emptyText: 'Fresh notes and stories are on the way. Please check back soon.',
+      articleCount: '{count} notes',
+      publishedLabel: 'Published',
     },
     footer: {
       summary:

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import CatatanPage from '../../components/CatatanPage.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('catatan', (entry) => entry.id.startsWith('id/'));
+  return posts.map((entry) => ({
+    params: { slug: entry.id.slice('id/'.length) },
+    props: { post: entry },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<CatatanPage lang="id" post={post} />

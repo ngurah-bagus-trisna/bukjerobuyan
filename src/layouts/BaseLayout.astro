@@ -3,23 +3,49 @@ import '../styles/global.css';
 import { SITE, type Lang } from '../data/site';
 import { I18N } from '../data/i18n';
 
+interface ArticleMeta {
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  cover?: string;
+  category?: string;
+  inLanguage: string;
+}
+
 interface Props {
   lang: Lang;
   title?: string;
   description?: string;
+  ogImage?: string;
+  article?: ArticleMeta;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, ogImage: ogImageProp, article } = Astro.props;
 const t = I18N[lang];
 const pageTitle = title ?? t.seo.title;
 const pageDescription = description ?? t.seo.description;
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://bukjerobuyan.my.id';
-const canonicalPath = lang === 'id' ? '/' : '/en/';
-const canonicalUrl = `${siteBase}${canonicalPath}`;
-const idUrl = `${siteBase}/`;
-const enUrl = `${siteBase}/en/`;
-const ogImage = `${siteBase}/images/og-cover.jpg`;
+
+// Canonical & hreflang dihitung dari path aktual, supaya halaman selain
+// beranda (mis. /catatan/<slug>) tetap mendapat URL yang benar.
+const pathname = Astro.url.pathname;
+const isEnPath = pathname === '/en' || pathname.startsWith('/en/');
+let neutralPath = (isEnPath ? pathname.slice(3) : pathname) || '/';
+if (!neutralPath.startsWith('/')) neutralPath = `/${neutralPath}`;
+if (!neutralPath.endsWith('/')) neutralPath = `${neutralPath}/`;
+const idPath = neutralPath;
+const enPath = `/en${neutralPath}`;
+
+const canonicalUrl = `${siteBase}${isEnPath ? enPath : idPath}`;
+const idUrl = `${siteBase}${idPath}`;
+const enUrl = `${siteBase}${enPath}`;
+const ogImage = ogImageProp
+  ? ogImageProp.startsWith('http')
+    ? ogImageProp
+    : `${siteBase}${ogImageProp}`
+  : `${siteBase}/images/og-cover.jpg`;
 const googleMapsPlaceUrl = 'https://www.google.com/maps/search/?api=1&query=Warung+Buk+Jero,+Danau+Buyan&query_place_id=ChIJAVLkpiKP0S0RSTgGFEQQhqE';
 
 const jsonLd = {
@@ -66,6 +92,32 @@ const jsonLd = {
     },
   ],
 };
+
+const articleJsonLd = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: article.headline,
+      description: article.description,
+      datePublished: article.datePublished,
+      dateModified: article.dateModified ?? article.datePublished,
+      inLanguage: article.inLanguage,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      image: article.cover
+        ? article.cover.startsWith('http')
+          ? article.cover
+          : `${siteBase}${article.cover}`
+        : ogImage,
+      author: { '@type': 'Organization', name: SITE.name, url: siteBase },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: siteBase,
+        logo: { '@type': 'ImageObject', url: `${siteBase}${SITE.logoFull}` },
+      },
+      articleSection: article.category,
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -108,6 +160,9 @@ const jsonLd = {
     <meta name="ICBM" content="-8.2428405, 115.147055" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {articleJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+    )}
   </head>
   <body class="bg-cream text-ink antialiased selection:bg-amber/20 selection:text-pine-dark pb-20 md:pb-0">
     <slot />

@@ -52,6 +52,14 @@ const categoryTabs = t.catalog.tabs.filter((tab) => tab.id !== 'all');
               </li>
             ))
           }
+          <li>
+            <a
+              href={lang === 'id' ? '/catatan/' : '/en/catatan/'}
+              class="transition hover:text-white hover:underline"
+            >
+              {t.nav.notes}
+            </a>
+          </li>
         </ul>
       </div>
 

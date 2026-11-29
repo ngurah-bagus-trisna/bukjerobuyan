@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import type { Lang } from '../data/site';
+import { I18N } from '../data/i18n';
+import { CATALOG_PRODUCTS } from '../data/catalog';
+
+interface Props {
+  lang: Lang;
+  post: CollectionEntry<'catatan'>;
+}
+
+const { lang, post } = Astro.props;
+const t = I18N[lang];
+const listBase = lang === 'id' ? '/catatan' : '/en/catatan';
+const catalogBase = lang === 'id' ? '/#katalog' : '/en/#katalog';
+const locale = lang === 'id' ? 'id-ID' : 'en-GB';
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+
+const { Content } = await render(post);
+
+const related = post.data.products
+  .map((pid) => CATALOG_PRODUCTS.find((item) => item.id === pid))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+
+<article class="mx-auto max-w-3xl">
+  <header>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-full bg-pine-soft px-2.5 py-1 font-bold text-pine">
+        {post.data.category}
+      </span>
+      <time datetime={post.data.date.toISOString()} class="text-muted">
+        {t.catatan.publishedLabel} · {fmtDate(post.data.date)}
+      </time>
+    </div>
+
+    <h1 class="font-display mt-3 text-3xl font-bold leading-tight text-espresso sm:text-4xl">
+      {post.data.title}
+    </h1>
+
+    <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+      {post.data.description}
+    </p>
+  </header>
+
+  {
+    post.data.cover && (
+      <img
+        src={post.data.cover}
+        alt={post.data.title}
+        width="1200"
+        height="630"
+        class="mt-6 w-full rounded-2xl border border-border object-cover"
+      />
+    )
+  }
+
+  <div class="catatan-prose mt-8">
+    <Content />
+  </div>
+
+  {
+    related.length > 0 && (
+      <aside class="mt-10 rounded-3xl border border-border bg-white p-6">
+        <h2 class="font-display text-lg font-bold text-espresso">
+          {t.catatan.relatedProductsTitle}
+        </h2>
+        <p class="mt-1 text-sm text-muted">
+          {t.catatan.productLinksLabel}
+        </p>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {related.map((p) => (
+            <li>
+              <a
+                href={catalogBase}
+                class="flex items-center gap-3 rounded-2xl border border-border bg-cream p-3 transition hover:border-pine/40 hover:bg-pine-soft/50"
+              >
+                <img
+                  src={p.image}
+                  alt={p.copy[lang].name}
+                  width="64"
+                  height="48"
+                  loading="lazy"
+                  class="h-12 w-16 shrink-0 rounded-lg object-cover"
+                />
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-semibold text-espresso">
+                    {p.copy[lang].name}
+                  </span>
+                  <span class="mt-0.5 line-clamp-1 text-xs text-muted">
+                    {p.copy[lang].shortDesc}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={catalogBase}
+          class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber transition hover:text-amber-hover"
+        >
+          {t.catalog.eyebrow}
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </aside>
+    )
+  }
+
+  <div class="mt-8">
+    <a
+      href={listBase}
+      class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate transition hover:text-pine"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {t.catatan.backToList}
+    </a>
+  </div>
+</article>

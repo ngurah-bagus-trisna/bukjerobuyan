@@ -25,7 +25,7 @@ export const SITE = {
   googleMapsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Warung+Buk+Jero,+Danau+Buyan&destination_place_id=ChIJAVLkpiKP0S0RSTgGFEQQhqE',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?query_place_id=ChIJAVLkpiKP0S0RSTgGFEQQhqE&q=Warung+Buk+Jero,+Danau+Buyan&z=17&ie=UTF8&iwloc=&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.6007951258935!2d115.14447471220156!3d-8.242835182750568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd18f22a6e45201%3A0xa186104414063849!2sWarung%20Buk%20Jero%2C%20Danau%20Buyan!5e0!3m2!1sen!2sid!4v1795918623294!5m2!1sen!2sid',
   logoFull: '/images/logo.webp',
   logoMark: '/images/logo-mark.webp',
   heroImage: '/images/warung-depan.webp',
